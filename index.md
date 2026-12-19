@@ -5,9 +5,9 @@ title: FormFactor Privacy Policy
 
 # FormFactor Privacy Policy
 
-**Last updated:** March 2026
+**Last updated:** December 2026
 
-FormFactor is a privacy-first AI form coach that analyzes your exercise form using on-device computer vision and generates personalized coaching reports — all completely offline. We take your privacy seriously and have designed the app from the ground up to keep your data on your device.
+FormFactor is a privacy-first AI form coach that analyzes your exercise form using on-device computer vision and generates personalized coaching reports, all completely offline. We take your privacy seriously and have designed the app from the ground up to keep your data on your device.
 
 ## What We Collect
 
@@ -16,6 +16,9 @@ FormFactor is a privacy-first AI form coach that analyzes your exercise form usi
 | **Exercise sessions** | Records your workout history including rep counts, form scores, joint angles, and detected issues so you can track improvement over time. | On-device only (SwiftData) | Stored locally until you delete the app. |
 | **Gym workouts** | Stores exercise names, sets, reps, weight, duration, and distance for your workout log. | On-device only (SwiftData) | Stored locally until you delete the app. |
 | **Meal entries** | Logs food items, serving sizes, and nutritional information for diet tracking. | On-device only (SwiftData) | Stored locally until you delete the app. |
+| **Water log** | Records the time and amount of each drink you log, so the app can show your day and week and time its reminders. | On-device only (SwiftData, in its own file) | Stored locally until you delete the app. |
+| **Water plan** | Stores what your daily water target is worked out from: your age, weight, activity, the sex value the formula uses, whether you're pregnant or breastfeeding, your usual climate and altitude, your answer to the health question, any amount from your care team, and your wake, bed and reminder settings. | On-device only (SwiftData, in its own file) | Stored locally until you delete the app. |
+| **Apple Health (optional)** | Only if you turn it on in Settings. FormFactor reads your weight, active energy and workouts, and saves your workouts, active energy and meal nutrition to Apple Health. The water feature fills in your weight from it. Data from Apple Health is never used for advertising, never shared with anyone and never leaves your device through FormFactor. | Apple Health on your device | Managed by you in the Health app. |
 | **App preferences** | Saves your settings: appearance mode, audio/haptics toggles, coaching intensity, and unit preferences. | On-device only (UserDefaults) | Stored locally until you delete the app. |
 | **Camera frames** | Processed in real time by Apple's Vision framework to detect body pose and analyze exercise form. Frames are never recorded, saved, or transmitted. | In-memory only | Discarded immediately after processing. |
 
@@ -27,17 +30,21 @@ FormFactor is a privacy-first AI form coach that analyzes your exercise form usi
 - **No analytics or telemetry.** We do not use Firebase, Google Analytics, Mixpanel, or any other tracking service.
 - **No advertising identifiers.**
 - **No location data.**
-- **No contacts, calendar, or health data.**
+- **No contacts or calendar data.** Health data stays on your device as described above.
 - **No third-party SDKs.** FormFactor uses only Apple-native frameworks.
 - **No network requests.** The app makes zero HTTP calls during normal operation.
 
 ## On-Device AI
 
-FormFactor uses Apple's Foundation Models framework to generate coaching reports after each session. This AI model runs entirely on your device — your session data is never sent to a server for processing. If your device does not support Foundation Models, a local rule-based fallback generates the report instead.
+FormFactor uses Apple's Foundation Models framework to generate coaching reports after each session. This AI model runs entirely on your device, so your session data is never sent to a server for processing. If your device does not support Foundation Models, a local rule-based fallback generates the report instead.
+
+## Water Reminders
+
+Water reminders are local notifications that your iPhone schedules and shows by itself. Nothing is sent to a server to deliver them. They only start if you turn them on and allow notifications, and you can turn them off in the water plan or in iOS Settings at any time. Choosing "Log a glass" on a reminder saves the drink on your device without opening the app.
 
 ## Camera Usage
 
-FormFactor requires camera access to analyze your exercise form in real time using Apple's Vision framework. The camera is also used for food scanning via on-device image classification.
+FormFactor requires camera access to analyze your exercise form in real time using Apple's Vision framework (`VNDetectHumanBodyPoseRequest`). The camera is also used for food scanning via on-device image classification.
 
 - Video frames are processed in memory and immediately discarded
 - No footage is ever recorded, stored, or transmitted
@@ -48,8 +55,9 @@ FormFactor requires camera access to analyze your exercise form in real time usi
 
 All persistent data is stored locally in the app's sandbox:
 
-- **Database:** SwiftData (on-device SQLite)
-- **Preferences:** UserDefaults
+- **Database:** `Documents/FormFactor.sqlite` (SwiftData)
+- **Water log and plan:** `Library/Application Support/Hydration.sqlite` (SwiftData)
+- **Preferences:** `UserDefaults.standard`
 
 No data is stored in iCloud, shared containers, or any location accessible to other apps.
 
