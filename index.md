@@ -18,6 +18,7 @@ FormFactor is a privacy-first AI form coach that analyzes your exercise form usi
 | **Meal entries** | Logs food items, serving sizes, and nutritional information for diet tracking. | On-device only (SwiftData) | Stored locally until you delete the app. |
 | **Water log** | Records the time and amount of each drink you log, so the app can show your day and week and time its reminders. | On-device only (SwiftData, in its own file) | Stored locally until you delete the app. |
 | **Water plan** | Stores what your daily water target is worked out from: your age, weight, activity, the sex value the formula uses, whether you're pregnant or breastfeeding, your usual climate and altitude, your answer to the health question, any amount from your care team, and your wake, bed and reminder settings. | On-device only (SwiftData, in its own file) | Stored locally until you delete the app. |
+| **Physique measurements** | Stores the measurements you enter for Physique: your height, weight, age, the sex value the formulas use, your bust or chest, waist, hips and thigh, whether you chose the lower BMI thresholds, and your length unit. The "what if" changes you try with the sliders are never saved. | On-device only (SwiftData, in its own file) | Stored locally until you delete the app. |
 | **Apple Health (optional)** | Only if you turn it on in Settings. FormFactor reads your weight, active energy and workouts, and saves your workouts, active energy and meal nutrition to Apple Health. The water feature fills in your weight from it. Data from Apple Health is never used for advertising, never shared with anyone and never leaves your device through FormFactor. | Apple Health on your device | Managed by you in the Health app. |
 | **App preferences** | Saves your settings: appearance mode, audio/haptics toggles, coaching intensity, and unit preferences. | On-device only (UserDefaults) | Stored locally until you delete the app. |
 | **Camera frames** | Processed in real time by Apple's Vision framework to detect body pose and analyze exercise form. Frames are never recorded, saved, or transmitted. | In-memory only | Discarded immediately after processing. |
@@ -57,6 +58,7 @@ All persistent data is stored locally in the app's sandbox:
 
 - **Database:** `Documents/FormFactor.sqlite` (SwiftData)
 - **Water log and plan:** `Library/Application Support/Hydration.sqlite` (SwiftData)
+- **Physique measurements:** `Library/Application Support/Physique.sqlite` (SwiftData)
 - **Preferences:** `UserDefaults.standard`
 
 No data is stored in iCloud, shared containers, or any location accessible to other apps.
